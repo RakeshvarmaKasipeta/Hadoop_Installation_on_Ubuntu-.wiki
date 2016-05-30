@@ -1,4 +1,3 @@
-#Welcome to the Hadoop_Installation_on_Ubuntu!
 ##Installing Hadoop 2.3.0 multi-node cluster on Ubuntu 13.10
 
 Make sure you have **Oracle JDK 7** installed.  
