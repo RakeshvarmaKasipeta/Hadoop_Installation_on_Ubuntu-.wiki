@@ -1,4 +1,4 @@
-#Welcome to the Hadoop_Installation_on_Ubuntu- wiki!
+#Welcome to the Hadoop_Installation_on_Ubuntu!
 ##Installing Hadoop 2.3.0 multi-node cluster on Ubuntu 13.10
 
 Make sure you have **Oracle JDK 7** installed.  
@@ -47,7 +47,7 @@ Find required 2.5.0 version here:
     sudo ldconfig
     protoc --version
 
-Last command should return **libprotoc 2.5.0**
+Last command should return **libprotoc 2.5.0**   
 Once above is installed, build **Hadoop**: 
 
     cd hadoop-2.3.0-src/
@@ -63,7 +63,7 @@ Lets unpack our distribution:
     sudo ln -s /usr/local/hadoop-2.3.0 /usr/local/hadoop
     sudo chown -R hduser:hadoop /usr/local/hadoop-2.3.0
 
-Now we need to update our .bashrc with paths for Hadoop.
+Now we need to update our .bashrc with paths for Hadoop.   
 In my case:
 
     nano ~/.bashrc
@@ -79,7 +79,7 @@ and pasted following at the end of the file:
     export HADOOP_HDFS_HOME=$HADOOP_INSTALL
     export YARN_HOME=$HADOOP_INSTALL
 
-Also update **hadoop-env.sh** file's **JAVA_HOME**
+Also update **hadoop-env.sh** file's **JAVA_HOME**  
 variable in:
 
     nano /usr/local/hadoop/etc/hadoop/hadoop-env.sh
@@ -102,8 +102,8 @@ You should see something like:
     This command was run using /usr/local/hadoop-2.3.0/share/hadoop/common/hadoop-common-2.3.0.jar
     cd /usr/local/hadoop/
 
-I assume you have unpacked **hadoop-2.3.0.tar.gz** in other nodes as well, so in each
-node Hadoop resides in (or is linked to) **/usr/local/hadoop** directory.
+I assume you have unpacked **hadoop-2.3.0.tar.gz** in other nodes as well, so in each  
+node Hadoop resides in (or is linked to) **/usr/local/hadoop** directory.   
 
 My nodes and their roles are as follows:
 
@@ -119,47 +119,44 @@ We should create and prepare directories for our data:
     mkdir -p ~/hdfs/datanode
     mkdir $HADOOP_INSTALL/logs
 
-Then update **hdfs-site.xml** file pointing to our
-directories:
+Then update **hdfs-site.xml** file pointing to our directories:
 
     nano $HADOOP_INSTALL/etc/hadoop/hdfs-site.xml
 
-And paste the following between
-**<configuration>** tag:
+And paste the following between **<configuration>** tag:
 
     <property>
-    <name>dfs.datanode.data.dir</name>
-    <value>file:///home/hduser/hdfs/datanode</value>
-    <description>DataNode directory</description>
-    </property>
-    <property>
-    <name>dfs.namenode.name.dir</name>
-    <value>file:///home/hduser/hdfs/namenode</value>
-    <description>NameNode directory for namespace and transaction logs storage.</description>
-    </property>
-    <property>
-    <name>dfs.replication</name>
-    <value>2</value>
-    </property>
-    <property>
-    <name>dfs.permissions</name>
-    <value>false</value>
-    </property>
-    <property>
-    <name>dfs.datanode.use.datanode.hostname</name>
-    <value>false</value>
-    </property>
-    <property>
-    <name>dfs.namenode.datanode.registration.ip-hostname-check</name>
-    <value>false</value>
-    </property>
+      <name>dfs.datanode.data.dir</name>
+      <value>file:///home/hduser/hdfs/datanode</value>
+      <description>DataNode directory</description>
+      </property>
+      <property>
+      <name>dfs.namenode.name.dir</name>
+       <value>file:///home/hduser/hdfs/namenode</value>
+      <description>NameNode directory for namespace and transaction logs storage.</description>
+     </property>
+     <property>
+     <name>dfs.replication</name>
+     <value>2</value>
+     </property>
+     <property>
+     <name>dfs.permissions</name>
+     <value>false</value>
+     </property>
+     <property>
+     <name>dfs.datanode.use.datanode.hostname</name>
+     <value>false</value>
+     </property>
+     <property>
+     <name>dfs.namenode.datanode.registration.ip-hostname-check</name>
+     <value>false</value>
+     </property>
 
 Let Hadoop modules know, where NameNode is located:
 
-    nano $HADOOP_INSTALL/etc/hadoop/core-site.xml
+     nano $HADOOP_INSTALL/etc/hadoop/core-site.xml
 
-And paste the following between
-**<configuration>** tag:
+And paste the following between **<configuration>** tag:
 
     <property>
 	<name>fs.defaultFS</name>
@@ -171,7 +168,7 @@ Now we can format our **NameNode **by issuing:
 
     hdfs namenode -format
 
-Now we have to make sure, that our **10.0.1.1**
+Now we have to make sure, that our **10.0.1.1**   
 master node can log in passwordless to other nodes:
 
     ssh-copy-id -i /home/hduser/.ssh/id_rsa.pub
@@ -179,7 +176,7 @@ master node can log in passwordless to other nodes:
     ssh-copy-id -i /home/hduser/.ssh/id_rsa.pub
     hduser@10.0.1.3
 
-And add your slaves (DataNodes) to **slave**file.
+And add your slaves (DataNodes) to **slave**file.   
 In my case:
 
     nano $HADOOP_INSTALL/etc/hadoop/slaves
@@ -192,7 +189,7 @@ and put:
 
 ####Note: YARN will start with its default settings, you can tweak them later
 
-Let's configure our slave **DataNode**s **10.0.1.2** and **10.0.1.3**. Steps are the same for both of them:
+Let's configure our slave **DataNode**s **10.0.1.2** and **10.0.1.3**. Steps are the same for both of them:   
 Prepare and create directories:
 
     mkdir -p ~/hdfs/datanode
@@ -202,32 +199,32 @@ Then update **hdfs-site.xml** file pointing to our directories:
 
     nano $HADOOP_INSTALL/etc/hadoop/hdfs-site.xml
 
-And paste the following between
-**<configuration>** tag:
-    <property>
+And paste the following between **<configuration>** tag:
+
+     <property>
 	<name>dfs.datanode.data.dir</name>
 	<value>file:///home/hduser/hdfs/datanode</value>
 	<description>DataNode directory</description>
-    </property>
-    <property>
+     </property>
+     <property>
 	<name>dfs.replication</name>
 	<value>2</value>
-    </property>
-    <property>
+     </property>
+     <property>
 	<name>dfs.permissions</name>
 	<value>false</value>
-    </property>
-    <property>
+     </property>
+     <property>
 	<name>dfs.datanode.use.datanode.hostname</name>
 	<value>false</value>
-    </property>
+     </property>
 
 Let Hadoop modules know, where NameNode is located here:
 
     nano $HADOOP_INSTALL/etc/hadoop/core-site.xml
 
-And paste the following between
-**<configuration>** tag:
+And paste the following between **<configuration>** tag:
+
     <property>
 	<name>fs.defaultFS</name>
 	<value>hdfs://10.0.1.1/</value>
@@ -345,6 +342,7 @@ and
     Cache Remaining%: 0.00%
     Last contact: Sun Mar 30 15:24:44 EDT 2014
     -----------------------------------------------------
+
 Your **Hadoop 2.3.0** cluster is installed :)
 
 
